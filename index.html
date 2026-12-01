@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de Investimentos - Guilherme</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="jogo">
+    <header class="cabecalho">
+      <p class="assinatura">ESCOLA LEGAL · PROJETO DE GUILHERME</p>
+      <h1>Simulador de Investimentos</h1>
+      <p>Você tem 1.000 moedas e seis semanas para expandir ao máximo seu patrimônio. Leia as notícias, distribua o dinheiro e acompanhe suas escolhas.</p>
+      <div class="etapa"><strong id="semanaAtual">Semana 1 de 6</strong><span id="faseAtual">Construa a memória na missão 1</span></div>
+    </header>
+
+    <section class="resumo" aria-label="Seu dinheiro">
+      <div><span>Disponível para investir</span><strong id="saldoAtual">—</strong><small>moedas</small></div>
+      <div><span>Patrimônio total</span><strong id="patrimonioAtual">—</strong><small>disponível + aplicações</small></div>
+    </section>
+
+    <section class="noticia painel" id="painelNoticia" tabindex="-1" aria-labelledby="tituloNoticia">
+      <p class="etiqueta">LEIA ANTES DE DECIDIR</p>
+      <h2 id="tituloNoticia">Notícia da semana</h2>
+      <p id="noticia">A primeira notícia aparecerá quando você construir a memória e atualizar a tela.</p>
+      <p class="ajuda">A notícia traz pistas. Os percentuais abaixo mostram a última semana encerrada.</p>
+    </section>
+
+    <section class="empresas" aria-label="Seus investimentos">
+      <article class="empresa robo">
+        <p class="setor">TECNOLOGIA</p><h2>RobôTech</h2>
+        <p class="legenda">Valor atual da sua aplicação</p><p class="valor" id="roboAtual">0,00</p>
+        <p class="historico">Última semana encerrada: <strong id="ultimaRobo">Sem rodada anterior</strong></p>
+        <div class="operacoes">
+          <button id="investirRobo" onclick="investir('robo')">Investir 100</button>
+          <button id="resgatarRobo" class="secundario" onclick="resgatar('robo')" disabled>Resgatar tudo</button>
+        </div>
+      </article>
+      <article class="empresa vale">
+        <p class="setor">ALIMENTOS</p><h2>Vale Verde</h2>
+        <p class="legenda">Valor atual da sua aplicação</p><p class="valor" id="valeAtual">0,00</p>
+        <p class="historico">Última semana encerrada: <strong id="ultimaVale">Sem rodada anterior</strong></p>
+        <div class="operacoes">
+          <button id="investirVale" onclick="investir('vale')">Investir 100</button>
+          <button id="resgatarVale" class="secundario" onclick="resgatar('vale')" disabled>Resgatar tudo</button>
+        </div>
+      </article>
+    </section>
+
+    <p id="aviso" class="aviso" role="status" aria-live="polite">O kit é uma estrutura inicial. As regras serão escritas por você.</p>
+    <div class="acao-principal">
+      <button id="encerrar" class="principal" onclick="encerrar()">Encerrar semana</button>
+    </div>
+
+    <section class="painel resultado" id="painelResultado" tabindex="-1" aria-labelledby="tituloResultado" hidden>
+      <p class="etiqueta">O QUE ACONTECEU</p><h2 id="tituloResultado">Resultado da semana</h2>
+      <p id="desfecho"></p>
+      <ul class="lista-resultados"><li id="resultadoRobo"></li><li id="resultadoVale"></li></ul>
+      <p id="resultadoSemana" class="total-semana"></p>
+      <button id="proxima" class="principal" onclick="proxima()">Próxima semana</button>
+    </section>
+
+    <section class="painel final" id="painelFinal" aria-labelledby="tituloFinal" hidden>
+      <p class="etiqueta">AS SEIS SEMANAS TERMINARAM</p><h2 id="tituloFinal">Seu resultado final</h2>
+      <p class="legenda">Patrimônio final</p><p id="patrimonioFinal" class="valor-final"></p>
+      <p>Ganho ou perda: <strong id="resultadoFinal"></strong> moedas.</p>
+      <p>Variação sobre as 1.000 moedas iniciais: <strong id="percentualFinal"></strong>.</p>
+      <p>O patrimônio inclui o valor atual das aplicações. Você pode jogar novamente e experimentar outra estratégia no mesmo cenário.</p>
+      <button id="reiniciar" onclick="reiniciar()">Jogar novamente</button>
+    </section>
+
+    <footer>Empresas, notícias e variações fictícias. Investir e resgatar movimentam o dinheiro; o mercado muda quando você encerra a semana.</footer>
+  </main>
+</body>
+</html>
